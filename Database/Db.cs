@@ -1,0 +1,84 @@
+﻿
+using System.Data;
+using System.Data.SQLite;
+
+namespace Proyecto_final_UD2.Database
+{
+    public class Db
+    {
+        private const string Cadena = "Data Source=Ropero.db";
+
+        public static SQLiteConnection Abrir()
+        {
+            SQLiteConnection con = new SQLiteConnection(Cadena);
+            con.Open();
+
+            using (SQLiteCommand cmd =
+                new SQLiteCommand("PRAGMA foreign_keys = ON;", con))
+            {
+                cmd.ExecuteNonQuery();
+            }
+
+            return con;
+        }
+
+        public static void Inicializar()
+        {
+            using (SQLiteConnection con = Abrir())
+            {
+                string categorias = @"
+                    CREATE TABLE IF NOT EXISTS Categoria (
+                        Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        Nombre TEXT NOT NULL,
+                        Descripcion TEXT,
+                        Icono TEXT
+                    );";
+                string prendas = @"
+                    CREATE TABLE IF NOT EXISTS Prenda (
+                        Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        Nombre TEXT NOT NULL,
+                        CategoriaId INTEGER NOT NULL,
+                        TipoPrenda TEXT,
+                        Color TEXT,
+                        Temporada TEXT,
+                        Estilo TEXT,
+                        Descripcion TEXT,
+                        Icono TEXT,
+                        FOREIGN KEY (CategoriaId)
+                            REFERENCES Categoria(Id)
+                            ON DELETE CASCADE
+                    );";
+
+                new SQLiteCommand(categorias, con).ExecuteNonQuery();
+                new SQLiteCommand(prendas, con).ExecuteNonQuery();
+            }
+        }
+
+        public static DataTable Consultar(string sql, params SQLiteParameter[] ps)
+        {
+            using (SQLiteConnection con = Abrir())
+            using (SQLiteCommand cmd = new SQLiteCommand(sql, con))
+            {
+                cmd.Parameters.AddRange(ps);
+
+                SQLiteDataAdapter da = new SQLiteDataAdapter(cmd);
+
+                DataTable tabla = new DataTable();
+                da.Fill(tabla);
+
+                return tabla;
+            }
+        }
+
+        public static int Ejecutar(string sql, params SQLiteParameter[] ps)
+        {
+            using (SQLiteConnection con = Abrir())
+            using (SQLiteCommand cmd = new SQLiteCommand(sql, con))
+            {
+                cmd.Parameters.AddRange(ps);
+
+                return cmd.ExecuteNonQuery();
+            }
+        }
+    }
+}

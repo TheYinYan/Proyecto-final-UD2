@@ -1,0 +1,231 @@
+﻿
+using System.Windows;
+using System.Windows.Controls;
+using Proyecto_final_UD2.Database;
+using Proyecto_final_UD2.Models;
+
+namespace Proyecto_final_UD2
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+
+            Db.Inicializar();
+
+            CargarCategorias();
+            CargarPrendas();
+        }
+
+        private void CargarCategorias()
+        {
+            lstCategorias.ItemsSource = CategoriaDb.ObtenerTodos();
+            cmbCategoria.ItemsSource = CategoriaDb.ObtenerTodos();
+        }
+
+        private void CargarPrendas()
+        {
+            lstPrendas.ItemsSource = PrendaDb.ObtenerTodos();
+        }
+
+        private void btnAñadir_Click(object sender, RoutedEventArgs e)
+        {
+            if (txtNombre.Text.Trim() == "")
+            {
+                MessageBox.Show("Introduce el nombre de la prenda.");
+                txtNombre.Focus();
+                return;
+            }
+
+            if (cmbCategoria.SelectedValue == null)
+            {
+                MessageBox.Show("Selecciona una categoría.");
+                return;
+            }
+
+            Prenda prenda = new Prenda
+            {
+                Nombre = txtNombre.Text.Trim(),
+                CategoriaId = Convert.ToInt32(cmbCategoria.SelectedValue),
+                TipoPrenda = txtTipoPrenda.Text.Trim(),
+                Color = txtColor.Text.Trim(),
+                Temporada = txtTemporada.Text.Trim(),
+                Estilo = txtEstilo.Text.Trim(),
+                Descripcion = txtDescripcion.Text.Trim(),
+                Icono = cmbIcono.Text.Trim()
+            };
+
+            if (lstPrendas.SelectedItem != null)
+            {
+                Prenda seleccionada = (Prenda)lstPrendas.SelectedItem;
+
+                prenda.Id = seleccionada.Id;
+
+                PrendaDb.Actualizar(prenda);
+
+                MessageBox.Show("Prenda modificada correctamente.");
+            }
+            else
+            {
+                PrendaDb.Insertar(prenda);
+
+                MessageBox.Show("Prenda añadida correctamente.");
+            }
+
+            CargarPrendas();
+            LimpiarFormulario();
+        }
+
+        private void btnEliminar_Click(object sender, RoutedEventArgs e)
+        {
+            if (lstPrendas.SelectedItem == null)
+            {
+                MessageBox.Show("Selecciona una prenda.");
+                return;
+            }
+
+            Prenda seleccionada = (Prenda)lstPrendas.SelectedItem;
+
+            MessageBoxResult resultado = MessageBox.Show(
+                "¿Seguro que quieres eliminar esta prenda?",
+                "Confirmar eliminación",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (resultado == MessageBoxResult.Yes)
+            {
+                PrendaDb.Eliminar(seleccionada.Id);
+
+                MessageBox.Show("Prenda eliminada correctamente.");
+
+                CargarPrendas();
+                LimpiarFormulario();
+            }
+        }
+
+        private void btnLimpiar_Click(object sender, RoutedEventArgs e)
+        {
+            LimpiarFormulario();
+        }
+
+        private void LimpiarFormulario()
+        {
+            lstPrendas.SelectedItem = null;
+
+            txtNombre.Clear();
+            txtTipoPrenda.Clear();
+            txtColor.Clear();
+            txtTemporada.Clear();
+            txtEstilo.Clear();
+            txtDescripcion.Clear();
+            cmbIcono.SelectedIndex = -1;;
+
+            cmbCategoria.SelectedIndex = -1;
+
+            btnAñadir.Content = "Añadir prenda";
+            btnEliminar.IsEnabled = false;
+        }
+
+        private void lstPrendas_SelectionChanged(
+            object sender, SelectionChangedEventArgs e)
+        {
+            if (lstPrendas.SelectedItem == null)
+            {
+                return;
+            }
+
+            Prenda seleccionada = (Prenda)lstPrendas.SelectedItem;
+
+            txtNombre.Text = seleccionada.Nombre;
+            txtTipoPrenda.Text = seleccionada.TipoPrenda;
+            txtColor.Text = seleccionada.Color;
+            txtTemporada.Text = seleccionada.Temporada;
+            txtEstilo.Text = seleccionada.Estilo;
+            txtDescripcion.Text = seleccionada.Descripcion;
+            cmbIcono.Text = seleccionada.Icono;
+
+            cmbCategoria.SelectedValue = seleccionada.CategoriaId;
+
+            btnAñadir.Content = "Guardar cambios";
+            btnEliminar.IsEnabled = true;
+        }
+
+        private void btnNuevaCategoria_Click(object sender, RoutedEventArgs e)
+        {
+            FormularioCategorias ventana = new FormularioCategorias
+            {
+                Owner = this
+            };
+
+            if (ventana.ShowDialog() == true)
+            {
+                CargarCategorias();
+            }
+        }
+
+        private void btnEditarCategoria_Click(object sender, RoutedEventArgs e)
+        {
+            if (lstCategorias.SelectedItem is not Categoria seleccionada)
+            {
+                MessageBox.Show("Selecciona una categoría.");
+                return;
+            }
+
+            FormularioCategorias ventana = new FormularioCategorias(seleccionada)
+            {
+                Owner = this
+            };
+
+            if (ventana.ShowDialog() == true)
+            {
+                CargarCategorias();
+            }
+        }
+
+        private void lstCategorias_SelectionChanged(
+            object sender, SelectionChangedEventArgs e)
+        {
+            if (lstCategorias.SelectedItem == null)
+            {
+                return;
+            }
+
+            Categoria seleccionada = (Categoria)lstCategorias.SelectedItem;
+
+            lstPrendas.ItemsSource = PrendaDb.ObtenerPorCategoria(seleccionada.Id);
+
+            btnEditarCategoria.IsEnabled = true;
+            btnEliminarCategoria.IsEnabled = true;
+        }
+
+        private void btnEliminarCategoria_Click(object sender, RoutedEventArgs e)
+        {
+            if (lstCategorias.SelectedItem == null)
+            {
+                MessageBox.Show("Selecciona una categoría.");
+                return;
+            }
+
+            Categoria seleccionada = (Categoria)lstCategorias.SelectedItem;
+
+            MessageBoxResult resultado = MessageBox.Show(
+                "¿Seguro que quieres eliminar esta categoría y sus prendas?",
+                "Confirmar eliminación",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Warning);
+
+            if (resultado == MessageBoxResult.Yes)
+            {
+                CategoriaDb.Eliminar(seleccionada.Id);
+
+                CargarCategorias();
+                CargarPrendas();
+                LimpiarFormulario();
+
+                btnEditarCategoria.IsEnabled = false;
+                btnEliminarCategoria.IsEnabled = false;
+            }
+        }
+    }
+}
