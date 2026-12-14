@@ -27,7 +27,16 @@
 
 				<TextBlock Text="Categorías" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
 
-				<ListBox x:Name="lstCategorias" DisplayMemberPath="Nombre" SelectedValuePath="Id" SelectionChanged="lstCategorias_SelectionChanged" Height="130"/>
+				<ListBox x:Name="lstCategorias" SelectedValuePath="Id" SelectionChanged="lstCategorias_SelectionChanged" Height="130">
+					<ListBox.ItemTemplate>
+						<DataTemplate>
+							<StackPanel Orientation="Horizontal" Margin="3">
+								<TextBlock Text="{Binding Icono}" FontSize="18" Width="35" VerticalAlignment="Center" />
+								<TextBlock Text="{Binding Nombre}" FontSize="16" VerticalAlignment="Center" />
+							</StackPanel>
+						</DataTemplate>
+					</ListBox.ItemTemplate>
+				</ListBox>
 
 				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,10,5,5">
 
@@ -40,6 +49,7 @@
 				</StackPanel>
 
 			</StackPanel>
+
 
 		</Border>
 
