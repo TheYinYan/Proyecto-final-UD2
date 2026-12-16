@@ -2,54 +2,58 @@
 		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 		Title="Formulario de categorías"
-		Height="320"
-		Width="420"
+		Height="420"
+		Width="440"
 		WindowStartupLocation="CenterOwner"
 		ResizeMode="NoResize">
-	<Grid Margin="20">
-		<Grid.RowDefinitions>
-			<RowDefinition Height="Auto" />
-			<RowDefinition Height="Auto" />
-			<RowDefinition Height="Auto" />
-			<RowDefinition Height="*" />
-			<RowDefinition Height="Auto" />
-		</Grid.RowDefinitions>
+    <Border Style="{StaticResource Tarjeta}" Margin="12">
+        <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <TextBlock Text="Datos de la categoría" Style="{StaticResource Titulo}" Margin="0,0,0,2"/>
+                <TextBlock Text="Introduce el nombre, descripción e icono" Style="{StaticResource Subtitulo}" Margin="0"/>
+            </StackPanel>
 
-		<TextBlock Text="Nombre de la categoría" Margin="0,0,0,6" />
-		<TextBox x:Name="txtNombre" Grid.Row="1" Height="28" Margin="0,0,0,12" />
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
+                <Button Click="btnCancelar_Click" IsCancel="True">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE711;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Cancelar"/>
+                    </StackPanel>
+                </Button>
 
-		<TextBlock Text="Descripción" Grid.Row="2" Margin="0,0,0,6" />
-		<TextBox x:Name="txtDescripcion"
-				 Grid.Row="3"
-				 Height="70"
-				 AcceptsReturn="True"
-				 TextWrapping="Wrap"
-				 VerticalScrollBarVisibility="Auto"
-				 Margin="0,0,0,12" />
+                <Button Style="{StaticResource BotonGuardar}" Click="btnGuardar_Click" IsDefault="True">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE74E;" Style="{StaticResource IconoBoton}"/>
+                        <TextBlock Text="Guardar"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
 
-		<Grid Grid.Row="4">
-			<Grid.ColumnDefinitions>
-				<ColumnDefinition Width="*" />
-				<ColumnDefinition Width="Auto" />
-			</Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="Nombre *" Style="{StaticResource Subtitulo}" Margin="0,0,0,4"/>
+                <TextBox x:Name="txtNombre" Margin="0,0,0,12"/>
 
-			<StackPanel Grid.Column="0" Margin="0,0,12,0">
-				<TextBlock Text="Icono" Margin="0,0,0,6" />
-				<ComboBox x:Name="txtIcono" Height="35" FontSize="20" Margin="0,5,0,20">
-					<ComboBoxItem Content="👕"/>
-					<ComboBoxItem Content="👖"/>
-					<ComboBoxItem Content="🥼"/>
-					<ComboBoxItem Content="🧥"/>
-					<ComboBoxItem Content="👗"/>
-					<ComboBoxItem Content="👟"/>
-					<ComboBoxItem Content="👓"/>
-				</ComboBox>
-			</StackPanel>
+                <TextBlock Text="Descripción" Style="{StaticResource Subtitulo}" Margin="0,0,0,4"/>
+                <TextBox x:Name="txtDescripcion"
+                         Height="68"
+                         Padding="8,6"
+                         VerticalContentAlignment="Top"
+                         AcceptsReturn="True"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         Margin="0,0,0,12"/>
 
-			<StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
-				<Button Content="Guardar" Width="90" Height="30" Margin="0,0,8,0" Click="btnGuardar_Click" IsDefault="True" />
-				<Button Content="Cancelar" Width="90" Height="30" Click="btnCancelar_Click" IsCancel="True" />
-			</StackPanel>
-		</Grid>
-	</Grid>
+                <TextBlock Text="Icono" Style="{StaticResource Subtitulo}" Margin="0,0,0,4"/>
+                <ComboBox x:Name="txtIcono" SelectedValuePath="Content" FontSize="20" Height="36">
+                    <ComboBoxItem Content="👕"/>
+                    <ComboBoxItem Content="👖"/>
+                    <ComboBoxItem Content="🥼"/>
+                    <ComboBoxItem Content="🧥"/>
+                    <ComboBoxItem Content="👗"/>
+                    <ComboBoxItem Content="👟"/>
+                    <ComboBoxItem Content="👓"/>
+                </ComboBox>
+            </StackPanel>
+        </DockPanel>
+    </Border>
 </Window>

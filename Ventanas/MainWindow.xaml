@@ -6,181 +6,230 @@
         xmlns:local="clr-namespace:Proyecto_final_UD2"
         mc:Ignorable="d"
         Title="Mi Ropero"
-		Height="750"
+        Icon="/logo.ico"
+		Height="850"
 		Width="1000">
-	<Grid Background="#F4F4F4" Margin="15">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource ColorAzul}" Padding="20,12">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="White" CornerRadius="6" Padding="6" Margin="0,0,12,0">
+                    <TextBlock Text="👕" FontSize="20"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="ROPERO" Foreground="White" FontSize="18" FontWeight="Bold"/>
+                    <TextBlock Text="Gestión de armario personal" Foreground="#DCE8F8" FontSize="12"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
 
-		<Grid.ColumnDefinitions>
-			<ColumnDefinition Width="350"/>
-			<ColumnDefinition Width="*"/>
-		</Grid.ColumnDefinitions>
+        <Grid Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-		<Grid.RowDefinitions>
-			<RowDefinition Height="300"/>
-			<RowDefinition Height="*"/>
-		</Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="320"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
 
-		<Border Grid.Column="0" Grid.Row="0" Background="White" CornerRadius="10" Padding="15" Margin="5">
+            <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource Tarjeta}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Categorías" Style="{StaticResource Titulo}"/>
 
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Button x:Name="btnNuevaCategoria" Style="{StaticResource BotonSecundarioAzul}" HorizontalAlignment="Stretch" Click="btnNuevaCategoria_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE710;" Style="{StaticResource IconoBoton}"/>
+                                <TextBlock Text="Nueva categoría"/>
+                            </StackPanel>
+                        </Button>
 
-			<StackPanel>
+                        <UniformGrid Columns="2" Margin="0,2,0,0">
+                            <Button x:Name="btnEditarCategoria" IsEnabled="False" Click="btnEditarCategoria_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE70F;" Style="{StaticResource IconoBoton}"/>
+                                    <TextBlock Text="Editar"/>
+                                </StackPanel>
+                            </Button>
 
-				<TextBlock Text="Categorías" FontSize="22" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <Button x:Name="btnEliminarCategoria" Style="{StaticResource BotonPeligro}" IsEnabled="False" Click="btnEliminarCategoria_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE74D;" Style="{StaticResource IconoBoton}"/>
+                                    <TextBlock Text="Eliminar"/>
+                                </StackPanel>
+                            </Button>
+                        </UniformGrid>
+                    </StackPanel>
 
-				<ListBox x:Name="lstCategorias" SelectedValuePath="Id" SelectionChanged="lstCategorias_SelectionChanged" Height="130">
-					<ListBox.ItemTemplate>
-						<DataTemplate>
-							<StackPanel Orientation="Horizontal" Margin="3">
-								<TextBlock Text="{Binding Icono}" FontSize="18" Width="35" VerticalAlignment="Center" />
-								<TextBlock Text="{Binding Nombre}" FontSize="16" VerticalAlignment="Center" />
-							</StackPanel>
-						</DataTemplate>
-					</ListBox.ItemTemplate>
-				</ListBox>
+                    <ListBox x:Name="lstCategorias" SelectedValuePath="Id" SelectionChanged="lstCategorias_SelectionChanged" BorderBrush="{StaticResource ColorBorde}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" Margin="4">
+                                    <TextBlock Text="{Binding Icono}" FontSize="18" Width="32" VerticalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Nombre}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
 
-				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,10,5,5">
+            <Border Grid.Column="1" Grid.Row="0" Style="{StaticResource Tarjeta}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Mis prendas" Style="{StaticResource Titulo}"/>
 
-					<Button x:Name="btnNuevaCategoria" Content="Añadir categoría" Height="35" Margin="5" Click="btnNuevaCategoria_Click"/>
+                    <ListBox x:Name="lstPrendas"
+                             SelectionChanged="lstPrendas_SelectionChanged"
+                             BorderBrush="{StaticResource ColorBorde}"
+                             HorizontalContentAlignment="Stretch"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border BorderBrush="{StaticResource ColorBorde}"
+                                        BorderThickness="0,0,0,1"
+                                        Padding="10,8"
+                                        Background="White">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="42"/>
+                                            <ColumnDefinition Width="2*"/>
+                                            <ColumnDefinition Width="1.2*"/>
+                                            <ColumnDefinition Width="1.2*"/>
+                                            <ColumnDefinition Width="1.2*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
 
-					<Button x:Name="btnEditarCategoria" Content="Editar categoría" Height="35" Margin="5" IsEnabled="False" Click="btnEditarCategoria_Click"/>
+                                        <Border Grid.Column="0" Background="{StaticResource ColorAzulSuave}" CornerRadius="6" Width="32" Height="32" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding Icono}" FontSize="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
 
-					<Button x:Name="btnEliminarCategoria" Content="Eliminar categoría" Height="35" Background="#D9534F" Foreground="White" IsEnabled="False" Click="btnEliminarCategoria_Click"/>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="6,0">
+                                            <TextBlock Text="{Binding Nombre}" FontSize="14" FontWeight="SemiBold" Foreground="#1E293B" TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding Descripcion}" FontSize="11" Foreground="#64748B" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
 
-				</StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding TipoPrenda}" FontSize="13" Foreground="#475569" VerticalAlignment="Center" Margin="4,0"/>
 
-			</StackPanel>
+                                        <TextBlock Grid.Column="3" Text="{Binding Color}" FontSize="13" Foreground="#475569" VerticalAlignment="Center" Margin="4,0"/>
 
+                                        <TextBlock Grid.Column="4" Text="{Binding Temporada}" FontSize="13" Foreground="#475569" VerticalAlignment="Center" Margin="4,0"/>
 
-		</Border>
+                                        <Border Grid.Column="5" Background="#F1F5F9" CornerRadius="4" Padding="10,4" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Estilo}" FontSize="12" FontWeight="SemiBold" Foreground="#475569"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
 
-		<Border Grid.Column="1" Grid.Row="0" Background="White" CornerRadius="10" Padding="15" Margin="5">
+            <Border Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Style="{StaticResource Tarjeta}">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,8">
+                        <TextBlock Text="&#xE70F;" Style="{StaticResource IconoBoton}" FontSize="16" Foreground="{StaticResource ColorAzul}"/>
+                        <TextBlock Text="Detalle / Edición de prenda" Style="{StaticResource Titulo}" Margin="0"/>
+                    </StackPanel>
 
-			<DockPanel>
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                        <Button x:Name="btnAñadir" Style="{StaticResource BotonGuardar}" Click="btnAñadir_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74E;" Style="{StaticResource IconoBoton}"/>
+                                <TextBlock x:Name="txtBtnAñadir" Text="Añadir prenda"/>
+                            </StackPanel>
+                        </Button>
 
-				<TextBlock Text=" Mis prendas" FontSize="24" FontWeight="Bold" Margin="5,0,0,15" DockPanel.Dock="Top"/>
+                        <Button x:Name="btnLimpiar" Style="{StaticResource BotonAzul}" Click="btnLimpiar_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72C;" Style="{StaticResource IconoBoton}"/>
+                                <TextBlock Text="Limpiar"/>
+                            </StackPanel>
+                        </Button>
 
-				<ListBox x:Name="lstPrendas" SelectionChanged="lstPrendas_SelectionChanged">
+                        <Button x:Name="btnEliminar" Style="{StaticResource BotonPeligro}" IsEnabled="False" Click="btnEliminar_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE74D;" Style="{StaticResource IconoBoton}"/>
+                                <TextBlock Text="Eliminar"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
 
-					<ListBox.ItemTemplate>
-						<DataTemplate>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-							<Border BorderBrush="#DDDDDD" BorderThickness="1" CornerRadius="8" Padding="12" Margin="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
 
-								<Grid>
-									<Grid.ColumnDefinitions>
-										<ColumnDefinition Width="55"/>
-										<ColumnDefinition Width="*"/>
-									</Grid.ColumnDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
+                            <TextBlock Text="Nombre" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtNombre"/>
+                        </StackPanel>
 
-									<TextBlock Text="{Binding Icono}" FontSize="35" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="5">
+                            <TextBlock Text="Categoría" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <ComboBox x:Name="cmbCategoria" DisplayMemberPath="Nombre" SelectedValuePath="Id"/>
+                        </StackPanel>
 
-									<StackPanel Grid.Column="1" Margin="10,0,0,0">
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
+                            <TextBlock Text="Tipo de prenda" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <ComboBox x:Name="cmbTipoPrenda" SelectedValuePath="Content">
+                                <ComboBoxItem Content="Superior"/>
+                                <ComboBoxItem Content="Inferior"/>
+                                <ComboBoxItem Content="Zapatos"/>
+                                <ComboBoxItem Content="Complemento"/>
+                            </ComboBox>
+                        </StackPanel>
 
-										<TextBlock Text="{Binding Nombre}" FontSize="17" FontWeight="Bold"/>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="5">
+                            <TextBlock Text="Color" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtColor"/>
+                        </StackPanel>
 
-										<TextBlock Text="{Binding TipoPrenda}" FontSize="13" Foreground="Gray"/>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="5">
+                            <TextBlock Text="Temporada" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <ComboBox x:Name="cmbTemporada" SelectedValuePath="Content">
+                                <ComboBoxItem Content="Primavera"/>
+                                <ComboBoxItem Content="Verano"/>
+                                <ComboBoxItem Content="Otoño"/>
+                                <ComboBoxItem Content="Invierno"/>
+                                <ComboBoxItem Content="Todo el año"/>
+                            </ComboBox>
+                        </StackPanel>
 
-										<TextBlock Text="{Binding Color, StringFormat=Color: {0}}" Margin="0,5,0,0"/>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Margin="5">
+                            <TextBlock Text="Estilo" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtEstilo"/>
+                        </StackPanel>
 
-										<TextBlock Text="{Binding Temporada, StringFormat=Temporada: {0}}"/>
+                        <StackPanel Grid.Row="3" Grid.Column="0" Margin="5">
+                            <TextBlock Text="Descripción" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <TextBox x:Name="txtDescripcion"/>
+                        </StackPanel>
 
-										<TextBlock Text="{Binding Estilo, StringFormat=Estilo: {0}}"/>
-
-										<TextBlock Text="{Binding Descripcion}" TextWrapping="Wrap" Margin="0,5,0,0"/>
-
-									</StackPanel>
-								</Grid>
-
-							</Border>
-						</DataTemplate>
-					</ListBox.ItemTemplate>
-
-				</ListBox>
-			</DockPanel>
-		</Border>
-
-		<Border Grid.Column="0"  Grid.ColumnSpan="2" Grid.Row="1" Background="White" CornerRadius="10" Padding="15" Margin="5">
-
-			<StackPanel>
-
-				<TextBlock Text="✏️ Detalle / Edición de prenda" FontSize="22" FontWeight="Bold" Margin="5,0,5,10"/>
-
-				<Grid>
-
-					<Grid.ColumnDefinitions>
-						<ColumnDefinition Width="*"/>
-						<ColumnDefinition Width="*"/>
-					</Grid.ColumnDefinitions>
-
-					<Grid.RowDefinitions>
-						<RowDefinition Height="Auto"/>
-						<RowDefinition Height="Auto"/>
-						<RowDefinition Height="Auto"/>
-						<RowDefinition Height="Auto"/>
-					</Grid.RowDefinitions>
-
-					<StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
-						<TextBlock Text="Nombre"/>
-						<TextBox x:Name="txtNombre" Height="30"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="0" Grid.Column="1" Margin="5">
-						<TextBlock Text="Categoría"/>
-						<ComboBox x:Name="cmbCategoria" Height="30" DisplayMemberPath="Nombre" SelectedValuePath="Id"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
-						<TextBlock Text="Tipo de prenda"/>
-						<TextBox x:Name="txtTipoPrenda" Height="30"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="1" Grid.Column="1" Margin="5">
-						<TextBlock Text="Color"/>
-						<TextBox x:Name="txtColor" Height="30"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="2" Grid.Column="0" Margin="5">
-						<TextBlock Text="Temporada"/>
-						<TextBox x:Name="txtTemporada" Height="30"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="2" Grid.Column="1" Margin="5">
-						<TextBlock Text="Estilo"/>
-						<TextBox x:Name="txtEstilo" Height="30"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="3" Grid.Column="0" Margin="5">
-						<TextBlock Text="Descripción"/>
-						<TextBox x:Name="txtDescripcion" Height="30"/>
-					</StackPanel>
-
-					<StackPanel Grid.Row="3" Grid.Column="1" Margin="5">
-						<TextBlock Text="Icono"/>
-						<ComboBox x:Name="cmbIcono" SelectedValuePath="Content" Height="30" FontSize="20">
-							<ComboBoxItem Content="👕"/>
-							<ComboBoxItem Content="👖"/>
-							<ComboBoxItem Content="🥼"/>
-							<ComboBoxItem Content="🧥"/>
-							<ComboBoxItem Content="👗"/>
-							<ComboBoxItem Content="👟"/>
-							<ComboBoxItem Content="👓"/>
-						</ComboBox>
-					</StackPanel>
-
-				</Grid>
-
-				<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5,10,5,5">
-					
-					<Button x:Name="btnAñadir" Content="Añadir prenda" Width="120" Height="35" Margin="5" Click="btnAñadir_Click"/>
-
-					<Button x:Name="btnEliminar" Content="Eliminar" Width="100" Height="35" Margin="5" Click="btnEliminar_Click"/>
-
-					<Button x:Name="btnLimpiar" Content="Limpiar" Width="100" Height="35" Margin="5" Click="btnLimpiar_Click"/>
-
-				</StackPanel>
-
-			</StackPanel>
-		</Border>
-
-	</Grid>
+                        <StackPanel Grid.Row="3" Grid.Column="1" Margin="5">
+                            <TextBlock Text="Icono" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
+                            <ComboBox x:Name="cmbIcono" SelectedValuePath="Content" FontSize="18">
+                                <ComboBoxItem Content="👕"/>
+                                <ComboBoxItem Content="👖"/>
+                                <ComboBoxItem Content="🥼"/>
+                                <ComboBoxItem Content="🧥"/>
+                                <ComboBoxItem Content="👗"/>
+                                <ComboBoxItem Content="👟"/>
+                                <ComboBoxItem Content="👓"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
 </Window>

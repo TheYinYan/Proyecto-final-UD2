@@ -1,4 +1,4 @@
-﻿
+﻿using System;
 using System.Windows;
 using System.Windows.Controls;
 using Proyecto_final_UD2.Database;
@@ -33,14 +33,26 @@ namespace Proyecto_final_UD2
         {
             if (txtNombre.Text.Trim() == "")
             {
-                MessageBox.Show("Introduce el nombre de la prenda.");
+                MessageBox.Show("Introduce el nombre de la prenda.", "Validación", MessageBoxButton.OK, MessageBoxImage.Warning);
                 txtNombre.Focus();
                 return;
             }
 
             if (cmbCategoria.SelectedValue == null)
             {
-                MessageBox.Show("Selecciona una categoría.");
+                MessageBox.Show("Selecciona una categoría.", "Validación", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (cmbTipoPrenda.SelectedItem == null)
+            {
+                MessageBox.Show("Selecciona el tipo de prenda.", "Validación", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (cmbTemporada.SelectedItem == null)
+            {
+                MessageBox.Show("Selecciona la temporada.", "Validación", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -48,9 +60,9 @@ namespace Proyecto_final_UD2
             {
                 Nombre = txtNombre.Text.Trim(),
                 CategoriaId = Convert.ToInt32(cmbCategoria.SelectedValue),
-                TipoPrenda = txtTipoPrenda.Text.Trim(),
+                TipoPrenda = cmbTipoPrenda.Text.Trim(),
                 Color = txtColor.Text.Trim(),
-                Temporada = txtTemporada.Text.Trim(),
+                Temporada = cmbTemporada.Text.Trim(),
                 Estilo = txtEstilo.Text.Trim(),
                 Descripcion = txtDescripcion.Text.Trim(),
                 Icono = cmbIcono.Text.Trim()
@@ -59,18 +71,15 @@ namespace Proyecto_final_UD2
             if (lstPrendas.SelectedItem != null)
             {
                 Prenda seleccionada = (Prenda)lstPrendas.SelectedItem;
-
                 prenda.Id = seleccionada.Id;
 
                 PrendaDb.Actualizar(prenda);
-
-                MessageBox.Show("Prenda modificada correctamente.");
+                MessageBox.Show("Prenda modificada correctamente.", "Mi Ropero", MessageBoxButton.OK, MessageBoxImage.Information);
             }
             else
             {
                 PrendaDb.Insertar(prenda);
-
-                MessageBox.Show("Prenda añadida correctamente.");
+                MessageBox.Show("Prenda añadida correctamente.", "Mi Ropero", MessageBoxButton.OK, MessageBoxImage.Information);
             }
 
             CargarPrendas();
@@ -97,7 +106,7 @@ namespace Proyecto_final_UD2
             {
                 PrendaDb.Eliminar(seleccionada.Id);
 
-                MessageBox.Show("Prenda eliminada correctamente.");
+                MessageBox.Show("Prenda eliminada correctamente.", "Mi Ropero", MessageBoxButton.OK, MessageBoxImage.Information);
 
                 CargarPrendas();
                 LimpiarFormulario();
@@ -114,21 +123,19 @@ namespace Proyecto_final_UD2
             lstPrendas.SelectedItem = null;
 
             txtNombre.Clear();
-            txtTipoPrenda.Clear();
+            cmbTipoPrenda.SelectedIndex = -1;
             txtColor.Clear();
-            txtTemporada.Clear();
+            cmbTemporada.SelectedIndex = -1;
             txtEstilo.Clear();
             txtDescripcion.Clear();
-            cmbIcono.SelectedIndex = -1;;
-
+            cmbIcono.SelectedIndex = -1;
             cmbCategoria.SelectedIndex = -1;
 
-            btnAñadir.Content = "Añadir prenda";
+            txtBtnAñadir.Text = "Añadir prenda";
             btnEliminar.IsEnabled = false;
         }
 
-        private void lstPrendas_SelectionChanged(
-            object sender, SelectionChangedEventArgs e)
+        private void lstPrendas_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (lstPrendas.SelectedItem == null)
             {
@@ -138,16 +145,15 @@ namespace Proyecto_final_UD2
             Prenda seleccionada = (Prenda)lstPrendas.SelectedItem;
 
             txtNombre.Text = seleccionada.Nombre;
-            txtTipoPrenda.Text = seleccionada.TipoPrenda;
+            cmbTipoPrenda.Text = seleccionada.TipoPrenda;
             txtColor.Text = seleccionada.Color;
-            txtTemporada.Text = seleccionada.Temporada;
+            cmbTemporada.Text = seleccionada.Temporada;
             txtEstilo.Text = seleccionada.Estilo;
             txtDescripcion.Text = seleccionada.Descripcion;
             cmbIcono.Text = seleccionada.Icono;
-
             cmbCategoria.SelectedValue = seleccionada.CategoriaId;
 
-            btnAñadir.Content = "Guardar cambios";
+            txtBtnAñadir.Text = "Guardar cambios";
             btnEliminar.IsEnabled = true;
         }
 
@@ -183,8 +189,7 @@ namespace Proyecto_final_UD2
             }
         }
 
-        private void lstCategorias_SelectionChanged(
-            object sender, SelectionChangedEventArgs e)
+        private void lstCategorias_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (lstCategorias.SelectedItem == null)
             {
