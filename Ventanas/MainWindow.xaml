@@ -74,10 +74,34 @@
                     </ListBox>
                 </DockPanel>
             </Border>
-
+            
             <Border Grid.Column="1" Grid.Row="0" Style="{StaticResource Tarjeta}">
                 <DockPanel>
-                    <TextBlock DockPanel.Dock="Top" Text="Mis prendas" Style="{StaticResource Titulo}"/>
+                    <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Text="Mis prendas" Style="{StaticResource Titulo}" VerticalAlignment="Center" Margin="0,0,15,0"/>
+
+                        <TextBox x:Name="txtBuscar"
+                                 Grid.Column="1"
+                                 ToolTip="Buscar por nombre, color o tipo..."
+                                 TextChanged="txtBuscar_TextChanged"/>
+
+                        <Button x:Name="btnVerTodas"
+                                Grid.Column="2"
+                                Style="{StaticResource BotonSecundarioAzul}"
+                                Margin="8,0,0,0"
+                                Click="btnVerTodas_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE71C;" Style="{StaticResource IconoBoton}"/>
+                                <TextBlock Text="Ver todas"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
 
                     <ListBox x:Name="lstPrendas"
                              SelectionChanged="lstPrendas_SelectionChanged"

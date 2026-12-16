@@ -93,5 +93,33 @@ namespace Proyecto_final_UD2.Database
 
             return lista;
         }
+
+        public static List<Prenda> Buscar(string texto, int? categoriaId = null)
+        {
+            List<Prenda> lista = new List<Prenda>();
+            List<SQLiteParameter> parametros = new List<SQLiteParameter>();
+
+            string sql = @"SELECT * FROM Prenda 
+                           WHERE (Nombre LIKE @texto OR Color LIKE @texto OR TipoPrenda LIKE @texto)";
+
+            parametros.Add(new SQLiteParameter("@texto", $"%{texto}%"));
+
+            if (categoriaId != null)
+            {
+                sql += " AND CategoriaId = @categoriaId";
+                parametros.Add(new SQLiteParameter("@categoriaId", categoriaId.Value));
+            }
+
+            sql += " ORDER BY Nombre;";
+
+            DataTable tabla = Db.Consultar(sql, parametros.ToArray());
+
+            foreach (DataRow fila in tabla.Rows)
+            {
+                lista.Add(DesdeFila(fila));
+            }
+
+            return lista;
+        }
     }
 }

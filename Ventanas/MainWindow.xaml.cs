@@ -29,6 +29,35 @@ namespace Proyecto_final_UD2
             lstPrendas.ItemsSource = PrendaDb.ObtenerTodos();
         }
 
+        private void AplicarFiltros()
+        {
+            string texto = txtBuscar.Text.Trim();
+            int? categoriaId = null;
+
+            if (lstCategorias.SelectedItem is Categoria seleccionada)
+            {
+                categoriaId = seleccionada.Id;
+            }
+
+            lstPrendas.ItemsSource = PrendaDb.Buscar(texto, categoriaId);
+        }
+
+        private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            AplicarFiltros();
+        }
+
+        private void btnVerTodas_Click(object sender, RoutedEventArgs e)
+        {
+            lstCategorias.SelectedItem = null;
+            txtBuscar.Clear();
+
+            btnEditarCategoria.IsEnabled = false;
+            btnEliminarCategoria.IsEnabled = false;
+
+            CargarPrendas();
+        }
+
         private void btnAñadir_Click(object sender, RoutedEventArgs e)
         {
             if (txtNombre.Text.Trim() == "")
@@ -82,7 +111,7 @@ namespace Proyecto_final_UD2
                 MessageBox.Show("Prenda añadida correctamente.", "Mi Ropero", MessageBoxButton.OK, MessageBoxImage.Information);
             }
 
-            CargarPrendas();
+            AplicarFiltros();
             LimpiarFormulario();
         }
 
@@ -108,7 +137,7 @@ namespace Proyecto_final_UD2
 
                 MessageBox.Show("Prenda eliminada correctamente.", "Mi Ropero", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                CargarPrendas();
+                AplicarFiltros();
                 LimpiarFormulario();
             }
         }
@@ -196,12 +225,10 @@ namespace Proyecto_final_UD2
                 return;
             }
 
-            Categoria seleccionada = (Categoria)lstCategorias.SelectedItem;
-
-            lstPrendas.ItemsSource = PrendaDb.ObtenerPorCategoria(seleccionada.Id);
-
             btnEditarCategoria.IsEnabled = true;
             btnEliminarCategoria.IsEnabled = true;
+
+            AplicarFiltros();
         }
 
         private void btnEliminarCategoria_Click(object sender, RoutedEventArgs e)
