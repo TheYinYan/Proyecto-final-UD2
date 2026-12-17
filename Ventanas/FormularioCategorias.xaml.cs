@@ -38,7 +38,8 @@ namespace Proyecto_final_UD2
                     "Introduce el nombre de la categoría.",
                     "Categoría",
                     MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
+                    MessageBoxImage.Warning
+                    );
                 txtNombre.Focus();
                 return;
             }
