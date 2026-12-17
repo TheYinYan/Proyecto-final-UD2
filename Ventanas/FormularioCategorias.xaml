@@ -8,11 +8,13 @@
 		ResizeMode="NoResize">
     <Border Style="{StaticResource Tarjeta}">
         <DockPanel>
+            <!--Titulo-->
             <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                 <TextBlock Text="Datos de la categoría" Style="{StaticResource Titulo}"/>
                 <TextBlock Text="Introduce el nombre, descripción e icono" Style="{StaticResource Subtitulo}"/>
             </StackPanel>
 
+            <!--Botones-->
             <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,15,0,0">
                 <Button Click="btnCancelar_Click" IsCancel="True" Style="{StaticResource BotonPeligro}">
                     <StackPanel Orientation="Horizontal">
@@ -29,6 +31,7 @@
                 </Button>
             </StackPanel>
 
+            <!--Formulario-->
             <StackPanel>
                 <TextBlock Text="Nombre *" Style="{StaticResource Subtitulo}"/>
                 <TextBox x:Name="txtNombre" Margin="0,0,0,12"/>

@@ -10,6 +10,7 @@
 		Height="850"
 		Width="1000">
     <DockPanel>
+        <!--Header de la App-->
         <Border DockPanel.Dock="Top" Background="{StaticResource ColorAzul}" Padding="20,12">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                 <Border Background="White" CornerRadius="6" Padding="6" Margin="0,0,12,0">
@@ -33,10 +34,13 @@
                 <RowDefinition Height="*"/>
             </Grid.RowDefinitions>
 
+            <!--Categorias-->
             <Border Grid.Column="0" Grid.Row="0" Style="{StaticResource Tarjeta}">
                 <DockPanel>
+                    <!--Titulo-->
                     <TextBlock DockPanel.Dock="Top" Text="Categorías" Style="{StaticResource Titulo}"/>
-
+                    
+                    <!--Botones-->
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
                         <Button x:Name="btnNuevaCategoria" Style="{StaticResource BotonSecundarioAzul}" HorizontalAlignment="Stretch" Click="btnNuevaCategoria_Click">
                             <StackPanel Orientation="Horizontal">
@@ -62,6 +66,7 @@
                         </UniformGrid>
                     </StackPanel>
 
+                    <!--Listado de Categorias-->
                     <ListBox x:Name="lstCategorias" SelectedValuePath="Id" SelectionChanged="lstCategorias_SelectionChanged" BorderBrush="{StaticResource ColorBorde}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
@@ -74,7 +79,8 @@
                     </ListBox>
                 </DockPanel>
             </Border>
-            
+
+            <!--Mis Prendas-->
             <Border Grid.Column="1" Grid.Row="0" Style="{StaticResource Tarjeta}">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top" Margin="0,0,0,10">
@@ -84,13 +90,16 @@
                             <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
+                        <!--Titulo-->
                         <TextBlock Grid.Column="0" Text="Mis prendas" Style="{StaticResource Titulo}" VerticalAlignment="Center" Margin="0,0,15,0"/>
 
+                        <!--Buscador-->
                         <TextBox x:Name="txtBuscar"
                                  Grid.Column="1"
                                  ToolTip="Buscar por nombre, color o tipo..."
                                  TextChanged="txtBuscar_TextChanged"/>
-
+                       
+                        <!--Limpar filtro-->
                         <Button x:Name="btnVerTodas"
                                 Grid.Column="2"
                                 Style="{StaticResource BotonSecundarioAzul}"
@@ -103,6 +112,7 @@
                         </Button>
                     </Grid>
 
+                    <!--Listado de Prendas-->
                     <ListBox x:Name="lstPrendas"
                              SelectionChanged="lstPrendas_SelectionChanged"
                              BorderBrush="{StaticResource ColorBorde}"
@@ -112,8 +122,7 @@
                             <DataTemplate>
                                 <Border BorderBrush="{StaticResource ColorBorde}"
                                         BorderThickness="0,0,0,1"
-                                        Padding="10,8"
-                                        Background="{StaticResource ColorBorde}">
+                                        Padding="10,8">
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="42"/>
@@ -150,13 +159,16 @@
                 </DockPanel>
             </Border>
 
+            <!--Contenedor del Formulario de Prendas-->
             <Border Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1" Style="{StaticResource Tarjeta}">
                 <DockPanel>
+                    <!--Titulo-->
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="4,0,4,8">
                         <TextBlock Text="&#xE70F;" Style="{StaticResource IconoBoton}" FontSize="16" Foreground="{StaticResource ColorAzul}"/>
                         <TextBlock Text="Detalle / Edición de prenda" Style="{StaticResource Titulo}" Margin="0"/>
                     </StackPanel>
 
+                    <!--Botones-->
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
                         <Button x:Name="btnAñadir" Style="{StaticResource BotonGuardar}" Click="btnAñadir_Click">
                             <StackPanel Orientation="Horizontal">
@@ -180,6 +192,7 @@
                         </Button>
                     </StackPanel>
 
+                    <!--Formulario-->
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -193,16 +206,19 @@
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
+                        <!--Nombre-->
                         <StackPanel Grid.Row="0" Grid.Column="0" Margin="5">
                             <TextBlock Text="Nombre" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
                             <TextBox x:Name="txtNombre"/>
                         </StackPanel>
 
+                        <!--Categoria-->
                         <StackPanel Grid.Row="0" Grid.Column="1" Margin="5">
                             <TextBlock Text="Categoría" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
                             <ComboBox x:Name="cmbCategoria" DisplayMemberPath="Nombre" SelectedValuePath="Id"/>
                         </StackPanel>
 
+                        <!--Tipo-->
                         <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
                             <TextBlock Text="Tipo de prenda" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
                             <ComboBox x:Name="cmbTipoPrenda" SelectedValuePath="Content">
@@ -213,11 +229,13 @@
                             </ComboBox>
                         </StackPanel>
 
+                        <!--Color-->
                         <StackPanel Grid.Row="1" Grid.Column="1" Margin="5">
                             <TextBlock Text="Color" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
                             <TextBox x:Name="txtColor"/>
                         </StackPanel>
 
+                        <!--Temporada-->
                         <StackPanel Grid.Row="2" Grid.Column="0" Margin="5">
                             <TextBlock Text="Temporada" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
                             <ComboBox x:Name="cmbTemporada" SelectedValuePath="Content">
@@ -229,16 +247,19 @@
                             </ComboBox>
                         </StackPanel>
 
+                        <!--Estilo-->
                         <StackPanel Grid.Row="2" Grid.Column="1" Margin="5">
                             <TextBlock Text="Estilo" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
                             <TextBox x:Name="txtEstilo"/>
                         </StackPanel>
 
+                        <!--Notas / Descripcion-->
                         <StackPanel Grid.Row="3" Grid.Column="0" Margin="5">
                             <TextBlock Text="Descripción" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
-                            <TextBox x:Name="txtDescripcion" TextChanged="txtDescripcion_TextChanged"/>
+                            <TextBox x:Name="txtDescripcion"/>
                         </StackPanel>
 
+                        <!--Iconos-->
                         <StackPanel Grid.Row="3" Grid.Column="1" Margin="5">
                             <TextBlock Text="Icono" Style="{StaticResource Subtitulo}" Margin="0,0,0,3"/>
                             <ComboBox x:Name="cmbIcono" SelectedValuePath="Content" FontSize="18">
